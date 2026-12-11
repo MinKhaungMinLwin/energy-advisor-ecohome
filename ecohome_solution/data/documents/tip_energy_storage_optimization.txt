@@ -1,0 +1,25 @@
+Energy Storage Optimization: Home Batteries
+
+A home battery (typically 10-15 kWh of usable capacity, for example a 13.5 kWh unit) stores cheap or free energy and uses it when grid electricity is expensive.
+
+Core strategy: charge cheap, discharge expensive
+1. Charge from excess solar during the middle of the day (10am-3pm), when your panels produce more than the home uses.
+2. Hold the charge through the afternoon.
+3. Discharge during the peak price period (often 4pm-9pm) to cover the home's load instead of buying expensive grid power.
+4. If solar will not fill the battery (cloudy forecast), top it up from the grid during off-peak hours (for example 12am-6am) when rates are lowest.
+Each kWh moved from peak to off-peak saves the difference between the two rates, minus about 10% round-trip losses.
+
+Use the forecast
+On days with a sunny forecast, leave room in the battery for solar: do not charge it fully from the grid overnight. On cloudy or rainy days, charge from the grid overnight at off-peak rates so the battery is ready for the evening peak. Keep a reserve of 20-30% for backup power during storm warnings or wildfire season.
+
+Battery health
+Lithium-ion batteries last longest when kept between about 10% and 90% state of charge for daily cycling and when kept cool. Most batteries are warrantied for 10 years or a set number of cycles. Avoid installing them in places that exceed 40°C.
+
+Modes
+Most battery systems offer a self-consumption mode (store solar, use it at night), a time-based control or time-of-use mode (discharge during peak prices), and a backup-only mode. Under time-of-use pricing, the time-based mode usually delivers the highest savings.
+
+EV as storage
+An electric vehicle battery is 50-100 kWh, many times larger than a home battery. Even without vehicle-to-home capability, scheduling EV charging during solar or off-peak hours acts like flexible storage. Vehicle-to-home (V2H) capable cars and chargers can power the home during peak hours or outages.
+
+Economics
+Battery value depends on the gap between peak and off-peak rates, the feed-in tariff for exported solar and any demand charges. With a gap of $0.12/kWh and 10 kWh shifted per day, savings are about $1.20 per day, or roughly $430 per year, before incentives. Federal and local incentives can cover 30% or more of the installation cost.

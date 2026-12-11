@@ -1,0 +1,18 @@
+Seasonal Energy Management
+
+Energy needs change throughout the year. Adjusting habits and settings with the seasons keeps bills low all year round.
+
+Summer
+Cooling dominates summer bills. Set the thermostat to 78°F (25-26°C) when home and pre-cool during solar hours before the late-afternoon price peak. Close blinds and curtains on south- and west-facing windows during the day; they can block up to 65% of solar heat gain. Run heat-producing appliances (oven, dryer, dishwasher) early in the morning or late at night. Use ceiling fans counter-clockwise to create a cooling breeze. Grill outdoors instead of using the oven. Summer is also peak solar season, so move as much flexible load as possible into midday.
+
+Winter
+Heating dominates winter bills. Set the thermostat to 68°F (20°C) when awake and lower it by 7-10°F at night. Open curtains on sunny south-facing windows during the day for free solar heat, and close them at night to reduce heat loss. Reverse ceiling fans to run clockwise at low speed to push warm air down from the ceiling. Seal drafts around doors and windows. Solar production can be 40-60% lower in winter because days are shorter and the sun is lower, so rely more on off-peak grid hours for EV charging and other flexible loads. Lower the pool pump runtime significantly or winterize the pool.
+
+Spring and autumn (shoulder seasons)
+These are the cheapest months to run a home. Use natural ventilation: open windows on cool mornings and evenings and switch HVAC to "off" or a wide deadband. Schedule HVAC maintenance in spring for cooling and in autumn for heating, before demand and contractor prices rise. Clean solar panels in spring after winter grime and pollen. Spring often has the highest solar efficiency because panels are cool and days are long.
+
+Holidays and vacations
+Before leaving, set the thermostat to away mode (85°F in summer, 55-60°F in winter), put the water heater in vacation mode, and unplug or switch off entertainment devices. Use timers for holiday lighting, choose LED decorations, which use about 90% less energy than incandescent strings.
+
+Seasonal checklist
+Every season: change HVAC filters, check weatherstripping, review the last three months of energy usage for unusual spikes, and update automation schedules for the new sunrise and sunset times.

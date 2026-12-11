@@ -1,0 +1,21 @@
+HVAC Optimization Strategies
+
+Heating, ventilation and air conditioning (HVAC) is usually the largest energy user in a home, often 40-50% of the electricity bill. Small changes to how the system is set and maintained produce large savings.
+
+Thermostat set points
+In summer, set the thermostat to 78°F (25-26°C) when you are home and 85°F (29°C) when you are away. In winter, set it to 68°F (20°C) when awake and 60-62°F (16-17°C) while sleeping or away. Every 1°F (about 0.5°C) of setback held for 8 hours saves roughly 1% on heating or cooling costs. Turning the thermostat back 7-10°F for 8 hours a day can save up to 10% a year.
+
+Pre-cooling and pre-heating before price peaks
+With time-of-use electricity pricing, cool the house 2-3°F (1-2°C) below your normal set point during the cheaper mid-peak hours before the peak period starts (for example from 1pm to 4pm), then let the temperature drift up by 3-4°F (2°C) during the peak period (4pm to 9pm). A well-insulated home stores this "coolth" for several hours. Pre-cooling with solar power at midday is the cheapest option because the energy is effectively free. The same works in winter by pre-heating before the morning or evening peak.
+
+What to do when electricity prices spike
+During a price spike, raise the cooling set point to 78-80°F (26-27°C) or lower the heating set point to 66-67°F (19°C). Use ceiling fans: they allow a thermostat setting about 4°F higher with the same comfort while using only 15-90 watts. Close blinds on sun-facing windows, avoid running the oven, and delay heat-producing appliances until off-peak hours.
+
+Heat pumps
+Heat pumps move heat rather than create it and deliver 2.5-4 units of heat for each unit of electricity (a coefficient of performance of 2.5-4). Avoid large set-point jumps with heat pumps, which can trigger the inefficient electric resistance backup heat; use gradual, smart-thermostat-controlled setbacks instead.
+
+Maintenance
+Replace or clean air filters every 1-3 months; a dirty filter can increase energy use by 5-15%. Have the system serviced annually. Keep outdoor units clear of leaves and plants for at least 2 feet. Seal and insulate ductwork in unconditioned spaces: leaky ducts can waste 20-30% of the air moving through them.
+
+Zoning and airflow
+Do not close more than 20% of supply vents, as this raises duct pressure and lowers efficiency. Instead, use zoning systems or smart vents to condition only occupied rooms. Keep furniture and curtains away from vents and returns.
