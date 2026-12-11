@@ -1,0 +1,19 @@
+Renewable Energy Integration: Getting the Most from Rooftop Solar
+
+Self-consumption first
+Electricity your panels produce and you use yourself is worth the full retail rate you would otherwise pay (often $0.15-$0.30/kWh), while electricity exported to the grid usually earns a much lower feed-in tariff (often $0.03-$0.08/kWh). Maximizing self-consumption is therefore the single most valuable solar strategy.
+
+Shift flexible loads into solar hours
+Solar production peaks between about 10am and 3pm, with the highest output around solar noon. Schedule flexible loads in this window: EV charging, the pool pump, dishwasher, washing machine, dryer, the water heater (especially heat pump water heaters) and pre-cooling the home. On sunny days, a typical 5 kW system produces 3.5-4.5 kWh per hour at midday, enough to run a dishwasher and a pool pump at the same time.
+
+Use the weather forecast
+Check the forecast each evening for the next day. On sunny days plan heavy loads for 10am-3pm. On cloudy or rainy days solar output may fall to 10-30% of normal, so move flexible loads to off-peak grid hours (typically late night) instead. Partly cloudy days still produce 50-70% of normal output.
+
+Avoid stacking large loads
+Running several large appliances at once can exceed the solar output and pull the rest from the grid. Stagger loads through the solar window: for example, dishwasher at 10am, washing machine at 11am, dryer at 12pm, EV charging from 12pm to 3pm.
+
+Panel performance
+Keep panels clean: dust, pollen and bird droppings can cut output by 5-25%. Rain cleans panels naturally, but in dry seasons a gentle rinse a few times a year helps. Trim trees that shade panels, because partial shading of one panel can reduce the output of a whole string unless microinverters or optimizers are installed. Panels lose about 0.3-0.5% efficiency per °C above 25°C, so cool sunny spring days often produce more than hot summer days.
+
+Monitoring and ROI
+Compare monthly production to the installer's estimate; a drop of more than 10% may indicate a fault. Typical residential solar systems pay back in 6-10 years and last 25-30 years. Combining solar with an EV, heat pump or battery increases self-consumption and shortens payback.

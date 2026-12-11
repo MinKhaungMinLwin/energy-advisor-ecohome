@@ -1,0 +1,24 @@
+Smart Home Automation Tips
+
+Smart home automation saves energy by doing the right thing at the right time without the homeowner having to remember. The best automations react to electricity prices, solar production, occupancy and the weather.
+
+Smart thermostats
+Learning thermostats build a schedule from your habits and use occupancy sensors and phone geofencing to set back the temperature when nobody is home. Typical savings are 8-15% of heating and cooling costs. Enable "eco" and "time-of-use" modes so the thermostat pre-cools or pre-heats before peak pricing.
+
+Smart plugs and phantom loads
+Standby or "phantom" loads from TVs, game consoles, chargers, printers and set-top boxes can be 5-10% of household electricity. Put entertainment centers and home office equipment on smart plugs or smart power strips scheduled to switch off overnight and when the home is empty.
+
+Price-aware and solar-aware scheduling
+Connect flexible loads (EV charger, dishwasher, washing machine, dryer, pool pump, water heater) to a home energy management system or automation platform. Create rules such as: "run the dishwasher when the electricity rate falls below $0.10/kWh" or "start the pool pump when solar export exceeds 2 kW". Many utilities and smart chargers offer integrations that read hourly prices automatically.
+
+Lighting automation
+Use motion sensors in hallways, garages, closets and bathrooms. Use daylight sensors and dimmers so LEDs only supply the light that is missing. Schedule outdoor lights with astronomical (sunset/sunrise) timers.
+
+Occupancy and away modes
+Create an "away" scene that turns off lights and plugs, sets back the thermostat, and lowers the water heater temperature. Trigger it from geofencing or the door lock.
+
+Monitoring
+Install a whole-home energy monitor or use circuit-level monitoring to see which devices use the most energy and when. Homes that get real-time feedback typically cut consumption by 5-12% simply by seeing the data. Set alerts for unusual usage such as a fridge that runs constantly or a pump left on.
+
+Demand response
+Enroll smart thermostats, EV chargers and batteries in utility demand response programs. During grid events the utility briefly adjusts your devices and pays you, often $50-$150 per year per device.

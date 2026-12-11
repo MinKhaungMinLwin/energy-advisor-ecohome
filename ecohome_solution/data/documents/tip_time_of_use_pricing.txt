@@ -1,0 +1,22 @@
+Understanding and Using Time-of-Use Electricity Pricing
+
+What time-of-use (TOU) pricing is
+Under TOU pricing the price of electricity depends on the time of day. A typical plan has three periods:
+- Off-peak (night, for example 10pm-6am): the cheapest rate, often 40% below the standard rate, with no demand charge.
+- Mid-peak (daytime and shoulder hours): close to the standard rate.
+- Peak (late afternoon and evening, for example 4pm-9pm on weekdays): the most expensive rate, often 50-100% above the standard rate, and may include a demand charge.
+Weekends and holidays are often entirely off-peak or mid-peak.
+
+Load shifting
+The main way to save under TOU pricing is to shift flexible loads out of the peak period. Good candidates are the EV charger, dishwasher, washing machine, dryer, pool pump, water heater and, through pre-cooling and pre-heating, the HVAC system. A typical household can shift 20-30% of its consumption and save 10-20% on its bill without using less energy.
+
+Examples of savings
+- Dishwasher: about 1.5 kWh per cycle. Moving it from a $0.27 peak rate to a $0.09 off-peak rate saves about $0.27 per load, about $100 per year for one load per day.
+- Clothes dryer: about 3-4 kWh per load. Moving five loads a week from peak to off-peak saves roughly $140-$190 per year.
+- Pool pump: 1.5-2 kWh per hour. Running it 6 hours in off-peak or solar hours instead of peak saves $1.60-$3.20 per day.
+
+Demand charges
+Some plans add a demand charge based on the highest power drawn during peak hours. Avoid running several large loads (EV charger, dryer, oven, AC) at the same time during peak hours to keep this charge low.
+
+Tips
+Use delay-start buttons on appliances so they begin after 10pm. Check your utility's rate schedule because peak hours differ between utilities and seasons. Combine TOU pricing with solar: use solar during the day, cheap grid energy at night, and avoid the peak period.

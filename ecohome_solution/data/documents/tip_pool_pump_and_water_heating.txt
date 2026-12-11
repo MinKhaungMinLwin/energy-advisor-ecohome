@@ -1,0 +1,18 @@
+Pool Pumps and Water Heating
+
+Pool pumps
+A single-speed pool pump draws 1.5-2.5 kW and is often one of the biggest loads in homes with a pool. Most pools only need the water turned over once a day, which typically takes 6-8 hours in summer and 4 hours in cooler months.
+
+Best time to run the pool pump
+Run the pump during solar production hours (about 10am-3pm) on sunny days so it uses free solar energy. On cloudy or rainy days, run it during off-peak hours (overnight) instead. Never run it during the peak price period (often 4pm-9pm on weekdays). Splitting runtime into two blocks, for example 10am-1pm and 1am-4am, works well when solar output is limited. Check the weather forecast for the week and plan longer runtimes on the sunniest days and shorter ones on cloudy days; the chlorinator and filtration only need a daily average.
+
+Variable-speed pumps
+A variable-speed pump running at low speed for longer uses 50-80% less energy than a single-speed pump because power falls with the cube of motor speed. Typical savings are $300-$800 per year, so the upgrade often pays back within 2-3 years. Use a pool cover to reduce heat loss and evaporation by up to 95%.
+
+Water heaters
+Water heating is typically 15-20% of home energy use. Set the tank to 120°F (49°C); every 10°F reduction saves 3-5% of water heating costs. Insulate the first 6 feet of hot water pipes. Use low-flow showerheads.
+
+Heat pump water heaters use 60-70% less energy than standard electric resistance water heaters. Schedule electric water heaters to heat during solar hours or off-peak hours and to coast through the peak period: a well-insulated tank keeps water hot for many hours. Use vacation mode when away.
+
+Hot tubs and spas
+Keep the cover on, lower the temperature when not in use for several days, and schedule heating for off-peak or solar hours.
