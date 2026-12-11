@@ -28,6 +28,8 @@ VECTORSTORE_DIR = os.path.join(DATA_DIR, "vectorstore")
 DB_PATH = os.path.join(DATA_DIR, "energy_data.db")
 
 VOCAREUM_BASE_URL = "https://openai.vocareum.com/v1"
+# Cosine distance -> relevance score = 1 - distance, always in [0, 1]
+CHROMA_COLLECTION_METADATA = {"hnsw:space": "cosine"}
 
 # Initialize database manager
 db_manager = DatabaseManager(DB_PATH)
@@ -69,8 +71,10 @@ def _mock_weather_day(location: str, day: datetime) -> Dict[str, Any]:
     names = list(CONDITIONS.keys())
     day_condition = rng.choices(names, weights=[CONDITIONS[n]["weight"] for n in names])[0]
 
-    base_temp = rng.uniform(14, 24)  # daily mean °C
-    amplitude = rng.uniform(4, 8)    # day/night swing
+    # Seasonal daily mean: ~10°C in January, ~24°C in July (northern hemisphere)
+    seasonal_mean = 17 + 7 * math.cos(2 * math.pi * (day.month - 7) / 12)
+    base_temp = seasonal_mean + rng.uniform(-3, 3)  # daily mean °C
+    amplitude = rng.uniform(3, 6)                   # day/night swing
     hourly: List[Dict[str, Any]] = []
 
     for hour in range(24):
@@ -226,8 +230,17 @@ def get_weather_forecast(location: str, days: int = 3) -> Dict[str, Any]:
                 "humidity": current_hour["humidity"],
                 "wind_speed": current_hour["wind_speed"],
             },
+            # Full detail for today (as in the spec) ...
             "hourly": daily[0]["hourly"],
-            "daily_forecasts": daily,
+            # ... and a compact hourly view per day to keep multi-day responses small
+            "daily_forecasts": [
+                {**d, "hourly": [
+                    {"hour": h["hour"], "temperature_c": h["temperature_c"], "condition": h["condition"],
+                     "expected_solar_generation_kwh": h["expected_solar_generation_kwh"]}
+                    for h in d["hourly"]
+                ]}
+                for d in daily
+            ],
         }
     except Exception as e:
         return {"error": f"Failed to get weather forecast: {str(e)}"}
@@ -537,22 +550,31 @@ def get_vectorstore(persist_directory: str = VECTORSTORE_DIR) -> Chroma:
     os.makedirs(persist_directory, exist_ok=True)
     embeddings = _get_embeddings()
 
-    if not os.path.exists(os.path.join(persist_directory, "chroma.sqlite3")):
+    store = None
+    if os.path.exists(os.path.join(persist_directory, "chroma.sqlite3")):
+        # Load existing vector store
+        store = Chroma(
+            persist_directory=persist_directory,
+            embedding_function=embeddings,
+            collection_metadata=CHROMA_COLLECTION_METADATA,
+        )
+        # A failed earlier build (e.g. bad API key) can leave an empty store behind
+        if store._collection.count() == 0:
+            store = None
+
+    if store is None:
         # Load and split documents, then create + persist the vector store
         splits = load_and_split_documents()
         if not splits:
             raise FileNotFoundError(f"No .txt documents found in {DOCUMENTS_DIR}")
-        _vectorstore = Chroma.from_documents(
+        store = Chroma.from_documents(
             documents=splits,
             embedding=embeddings,
             persist_directory=persist_directory,
+            collection_metadata=CHROMA_COLLECTION_METADATA,
         )
-    else:
-        # Load existing vector store
-        _vectorstore = Chroma(
-            persist_directory=persist_directory,
-            embedding_function=embeddings,
-        )
+
+    _vectorstore = store
     return _vectorstore
 
 
@@ -591,6 +613,7 @@ def search_energy_tips(query: str, max_results: int = 5) -> Dict[str, Any]:
         }
 
         for i, (doc, score) in enumerate(docs_and_scores):
+            score = max(0.0, min(1.0, float(score)))
             results["tips"].append({
                 "rank": i + 1,
                 "content": doc.page_content,
