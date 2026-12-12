@@ -79,18 +79,25 @@ class Agent:
         """Instructions + dynamic context. Relative dates ("tomorrow",
         "Wednesday") can only be resolved if the model knows today's date."""
         now = datetime.now()
+        # days=N tells the model how far the forecast must reach to include that day (max 7)
         upcoming = "\n".join(
-            f"  - {(now + timedelta(days=i)).strftime('%A')}: "
-            f"{(now + timedelta(days=i)).strftime('%Y-%m-%d')}"
+            f"  - {(now + timedelta(days=i)).strftime('%A %Y-%m-%d')}"
             + (" (today)" if i == 0 else " (tomorrow)" if i == 1 else "")
-            for i in range(8)
+            + f": get_weather_forecast days={i + 1}"
+            for i in range(7)
         )
+        # Weekends have no peak period, so yearly estimates need a weekday's prices
+        next_weekday = next(d for d in (now + timedelta(days=i) for i in range(1, 4)) if d.weekday() < 5)
+        season = {12: "winter", 1: "winter", 2: "winter", 3: "spring", 4: "spring", 5: "spring",
+                  6: "summer", 7: "summer", 8: "summer"}.get(now.month, "autumn")
         history_start = (now - timedelta(days=30)).strftime("%Y-%m-%d")
         return (
             f"{self.instructions.strip()}\n\n"
             "## RUNTIME CONTEXT\n"
             f"- Current date and time: {now.strftime('%A %Y-%m-%d %H:%M')}\n"
-            f"- Upcoming dates (use these to resolve relative days):\n{upcoming}\n"
+            f"- Season (northern hemisphere): {season}\n"
+            f"- Upcoming dates, with the forecast length needed to cover each one:\n{upcoming}\n"
+            f"- Typical weekday for yearly or general savings estimates: {next_weekday.strftime('%Y-%m-%d')}\n"
             f"- Historical usage and solar data is available from {history_start} "
             f"to {now.strftime('%Y-%m-%d')}.\n"
             f"- User context: {context.strip() if context else 'none provided'}\n"
