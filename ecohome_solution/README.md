@@ -69,13 +69,15 @@ VOCAREUM_API_KEY=your_vocareum_api_key_here
 A custom LangGraph `StateGraph`:
 
 ```
-START ──► agent ──(tool calls?)──► tools ──► agent ... ──► END
+START ──► agent ──(tool calls)──► tools ──► agent
+            └──(draft answer)──► review ──(ok)──► END
+                                    └──(problems)──► agent
 ```
 
-- **State schema** `EnergyAdvisorState`: `messages` (with the `add_messages` reducer), `context` and `iterations`.
-- **Nodes**: `agent` (`gpt-4o-mini` with tools bound) and `tools` (`ToolNode` with `handle_tool_errors=True`).
-- **Edges**: `START → agent`, then a conditional edge from `agent` to `tools` when the LLM requested tools (otherwise to `END`), and `tools → agent`.
-- **Context awareness**: on every LLM call the system prompt gets a runtime section with the current date and time, a table resolving the next 7 weekdays to dates (so "tomorrow" or "Wednesday" can be passed to the tools), the date range of historical data, and the user context, for example the location.
+- **State schema** `EnergyAdvisorState`: `messages` (with the `add_messages` reducer), `context`, `iterations`, `revisions` and `review_notes`.
+- **Nodes**: `agent` (`gpt-4o-mini` with tools bound), `tools` (`ToolNode` with `handle_tool_errors=True`) and `review`, a rule-based check of each draft. It sends a draft back (at most twice) if it cites sources that weren't retrieved, gives $ savings without the calculator, or names off-peak hours without looking them up. Any citation that still can't be verified is removed.
+- **Edges**: `START → agent`, then a conditional edge from `agent` to `tools` when the LLM requested tools (otherwise to `review`), `tools → agent`, and a conditional edge from `review` back to `agent` or to `END`.
+- **Context awareness**: on every LLM call the system prompt gets a runtime section with the current date and time, the season, a table of the next 7 days with the forecast length each one needs (so "tomorrow" or "Wednesday" can be passed to the tools), a typical weekday for yearly savings, the date range of historical data, and the user context, for example the location.
 - **Error handling**: rejects empty instructions or questions, retries LLM calls (`max_retries=3`, 60s timeout), turns tool exceptions into messages the LLM can read, and caps the loop at `max_iterations`, after which the LLM must answer without tools. `GraphRecursionError` and other exceptions are caught and returned as an AI message instead of crashing.
 - **Contract**: `Agent(instructions, model="gpt-4o-mini")` and `invoke(question, context)` return the final graph state. `response["messages"][-1].content` is the answer.
 
@@ -99,7 +101,7 @@ There are 2 original documents and 8 added ones: `tip_hvac_optimization`, `tip_s
 
 - **13 test cases** cover EV charging, thermostat and HVAC, appliance scheduling, solar maximization, battery storage, cost savings, historical analysis and seasonal management. Each test case has `expected_tools`, `acceptable_tools` (supporting tools that are fine to use) and `expected_response`.
 - **`test_results`** logs every run: the final answer, each tool call with its arguments, status and a preview of the result, the iteration count and the execution time.
-- **`evaluate_response()`** uses an LLM-as-a-judge (structured output) to score **accuracy** (checked against the tool data the agent retrieved), **relevance**, **completeness** and **usefulness**, and gives strengths, weaknesses and feedback. If the judge is unavailable, it falls back to a heuristic.
+- **`evaluate_response()`** uses an LLM-as-a-judge (structured output) to score **accuracy** (checked against the tool data the agent retrieved), **relevance**, **completeness** and **usefulness**, and gives strengths, weaknesses and feedback. A rule-based check also verifies every cited source and caps accuracy at 50% if one was not retrieved. If the judge is unavailable, it falls back to a heuristic.
 - **`evaluate_tool_usage()`** scores **appropriateness** (share of the tools called that are relevant), **completeness** (share of the required tools called), reliability (share of calls without errors) and efficiency (no duplicate calls), and gives feedback.
 - **`generate_evaluation_report()`** produces overall scores, metric averages, scores by category, how often each tool was used, a per-test table, strengths, weaknesses and recommendations. **`display_evaluation_report()`** renders the report, and a chart visualizes the scores. The full log is saved to `data/evaluation_results.json`.
 
