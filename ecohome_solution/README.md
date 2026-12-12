@@ -62,6 +62,8 @@ VOCAREUM_API_KEY=your_vocareum_api_key_here
 2. **02_rag_setup.ipynb**: loads every document in `data/documents/`, splits it into chunks, embeds them and persists a Chroma vector store. It then tests retrieval.
 3. **03_run_and_evaluate.ipynb**: runs the agent on 13 test cases and evaluates the responses and tool usage, then displays a report.
 
+Run notebook 01 on the same day as notebook 03. The sample data ends when notebook 01 was run, so older data makes "last 24 hours" questions return nothing.
+
 ## Architecture
 
 ### Agent (`agent.py`)
@@ -104,6 +106,26 @@ There are 2 original documents and 8 added ones: `tip_hvac_optimization`, `tip_s
 - **`evaluate_response()`** uses an LLM-as-a-judge (structured output) to score **accuracy** (checked against the tool data the agent retrieved), **relevance**, **completeness** and **usefulness**, and gives strengths, weaknesses and feedback. A rule-based check also verifies every cited source and caps accuracy at 50% if one was not retrieved. If the judge is unavailable, it falls back to a heuristic.
 - **`evaluate_tool_usage()`** scores **appropriateness** (share of the tools called that are relevant), **completeness** (share of the required tools called), reliability (share of calls without errors) and efficiency (no duplicate calls), and gives feedback.
 - **`generate_evaluation_report()`** produces overall scores, metric averages, scores by category, how often each tool was used, a per-test table, strengths, weaknesses and recommendations. **`display_evaluation_report()`** renders the report, and a chart visualizes the scores. The full log is saved to `data/evaluation_results.json`.
+
+### Latest results
+
+Run on 2026-12-12 with `gpt-4o-mini` as both the agent and the judge:
+
+| Metric | Score |
+|---|---|
+| Overall | 0.94 (13 of 13 tests passed) |
+| Accuracy / relevance / completeness / usefulness | 0.85 / 0.95 / 0.92 / 0.89 |
+| Tool appropriateness / completeness | 0.98 / 1.00 |
+| Answers citing unverified sources | 0 (9 before the `review` step was added) |
+
+### Known limitations
+
+- The LLM judge misses some mistakes, so the scores are somewhat optimistic. For example, it gave full marks to an answer that called 10:00-12:00 "off-peak" (it is mid-peak) and to one that misquoted a tip as 10% savings per 1°F (the document says about 1%).
+- The `review` step checks that savings come from the calculator, not that the agent gave it sensible inputs.
+- The weakest scenario is battery scheduling (0.79).
+- Weather, prices and usage history are simulated. The sample data has the EV charging every hour, so its usage is unrealistically high.
+
+A stronger judge model and a check of quoted hours against price periods would be the next improvements.
 
 ## Example Questions
 
