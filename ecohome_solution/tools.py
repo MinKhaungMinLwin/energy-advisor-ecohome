@@ -298,6 +298,7 @@ def get_electricity_prices(date: str = None) -> Dict[str, Any]:
             rate = BASE_PRICE_PER_KWH * multiplier * market_factor * rng.uniform(0.97, 1.03)
             hourly_rates.append({
                 "hour": hour,
+                "time": datetime(2000, 1, 1, hour).strftime("%I %p").lstrip("0"),  # "7 PM", avoids 7 vs 19 mix-ups
                 "rate": round(rate, 4),
                 "period": period,
                 "demand_charge": demand if period != "off_peak" else 0.0,
@@ -317,6 +318,10 @@ def get_electricity_prices(date: str = None) -> Dict[str, Any]:
             "hourly_rates": hourly_rates,
             "summary": {
                 "average_rate": round(avg, 4),
+                "average_rate_by_period": {
+                    p: round(sum(rs) / len(rs), 4) for p in TOU_PERIODS
+                    if (rs := [r["rate"] for r in hourly_rates if r["period"] == p])
+                },
                 "min_rate": by_rate[0]["rate"],
                 "max_rate": by_rate[-1]["rate"],
                 "cheapest_hours": sorted(r["hour"] for r in by_rate[:6]),
